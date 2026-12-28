@@ -86,62 +86,98 @@
         <div class="filters" role="group" aria-label="Filter by style">
           <button type="button" data-f="all" aria-pressed="true">Everything</button>
           <button type="button" data-f="talk" aria-pressed="false">Talking-head</button>
+          <button type="button" data-f="tech" aria-pressed="false">Tech reviews</button>
           <button type="button" data-f="doc" aria-pressed="false">Documentary</button>
           <button type="button" data-f="vlog" aria-pressed="false">Vlog and challenge</button>
           <button type="button" data-f="ar" aria-pressed="false">Arabic shorts</button>
         </div>
       </div>
-      <!-- To add a video: copy one <button class="film"> block, change the YouTube id in data-play, the titles, and the image in assets/thumbs. -->
+      <!-- To add a video: copy one <button class="film"> block, change the YouTube id in data-play, the titles, and the image in assets/thumbs. Add data-ring to show it in the 3D ring too. -->
       <div class="films" id="films">
-        <button class="film" type="button" data-cat="vlog" data-play="SDUIlAYpLrY" data-title="Trading a Penny to Super Bowl Tickets" data-channel="Victory Lap with Kavin">
+        <button class="film" type="button" data-ring data-cat="vlog" data-play="SDUIlAYpLrY" data-title="Trading a Penny to Super Bowl Tickets" data-channel="Victory Lap with Kavin">
           <span class="film-img"><img src="assets/thumbs/penny.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">Trading a Penny to Super Bowl Tickets</span>
           <span class="film-channel">Victory Lap with Kavin</span>
         </button>
-        <button class="film" type="button" data-cat="vlog" data-play="JVUVwDKgw2U" data-title="NEVER GOING CLUBBING EVER AGAIN" data-channel="Vincent Gao">
+        <button class="film" type="button" data-ring data-cat="tech" data-play="NbVm2XpxLmk" data-title="Honest NordVPN Review 2026 | What&#x27;s New &amp; Is It Still Worth It?" data-channel="TechScout">
+          <span class="film-img"><img src="assets/thumbs/nord.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">Honest NordVPN Review 2026 | What&#x27;s New &amp; Is It Still Worth It?</span>
+          <span class="film-channel">TechScout</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="vlog" data-play="JVUVwDKgw2U" data-title="NEVER GOING CLUBBING EVER AGAIN" data-channel="Vincent Gao">
           <span class="film-img"><img src="assets/thumbs/clubbing.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">NEVER GOING CLUBBING EVER AGAIN</span>
           <span class="film-channel">Vincent Gao</span>
         </button>
-        <button class="film" type="button" data-cat="doc" data-play="HKiI-iDtfcg" data-title="The HORRIFIC RISE &amp; FALL Of UPS Due To Two Teenagers!" data-channel="ByteNotes">
+        <button class="film" type="button" data-ring data-cat="tech" data-play="OlqPeh7x5A8" data-title="Best VPN 2027 | Top 4 VPNs Compared" data-channel="TechScout">
+          <span class="film-img"><img src="assets/thumbs/bestvpn.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">Best VPN 2027 | Top 4 VPNs Compared</span>
+          <span class="film-channel">TechScout</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="doc" data-play="HKiI-iDtfcg" data-title="The HORRIFIC RISE &amp; FALL Of UPS Due To Two Teenagers!" data-channel="ByteNotes">
           <span class="film-img"><img src="assets/thumbs/ups.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">The HORRIFIC RISE &amp; FALL Of UPS Due To Two Teenagers!</span>
           <span class="film-channel">ByteNotes</span>
         </button>
-        <button class="film" type="button" data-cat="talk" data-play="ZVYmhn_3MNY" data-title="Get Your First Upwork Client In 7 Days (4 Easy Steps)" data-channel="Ryan Ramshaw">
-          <span class="film-img"><img src="assets/thumbs/firstclient.webp" alt="" width="960" height="540" loading="lazy"></span>
-          <span class="film-title">Get Your First Upwork Client In 7 Days (4 Easy Steps)</span>
-          <span class="film-channel">Ryan Ramshaw</span>
-        </button>
-        <button class="film" type="button" data-cat="talk" data-play="Gpz3hKtxj0w" data-title="FIX The Gap In Your Chest With This Complete Workout" data-channel="Jonni Shreve">
+        <button class="film" type="button" data-ring data-cat="talk" data-play="Gpz3hKtxj0w" data-title="FIX The Gap In Your Chest With This Complete Workout" data-channel="Jonni Shreve">
           <span class="film-img"><img src="assets/thumbs/gap.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">FIX The Gap In Your Chest With This Complete Workout</span>
           <span class="film-channel">Jonni Shreve</span>
         </button>
-        <button class="film" type="button" data-cat="talk" data-play="chVaZmNYk_U" data-title="I made 300,000 on Upwork in 6 months, here&#x27;s what i learnt" data-channel="Ryan Ramshaw">
+        <button class="film" type="button" data-ring data-cat="talk" data-play="mZdwYxg9efE" data-title="I fired my entire sales team" data-channel="Neil Mcmillan">
+          <span class="film-img"><img src="assets/thumbs/salesteam.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">I fired my entire sales team</span>
+          <span class="film-channel">Neil Mcmillan</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="talk" data-play="ZVYmhn_3MNY" data-title="Get Your First Upwork Client In 7 Days (4 Easy Steps)" data-channel="Ryan Ramshaw">
+          <span class="film-img"><img src="assets/thumbs/firstclient.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">Get Your First Upwork Client In 7 Days (4 Easy Steps)</span>
+          <span class="film-channel">Ryan Ramshaw</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="tech" data-play="hA7MXo5GJbw" data-title="HONEST Surfshark VPN Review 2027 | Watch This Before You Buy!" data-channel="TechScout">
+          <span class="film-img"><img src="assets/thumbs/surfshark.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">HONEST Surfshark VPN Review 2027 | Watch This Before You Buy!</span>
+          <span class="film-channel">TechScout</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="talk" data-play="chVaZmNYk_U" data-title="I made 300,000 on Upwork in 6 months, here&#x27;s what i learnt" data-channel="Ryan Ramshaw">
           <span class="film-img"><img src="assets/thumbs/lessons.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">I made 300,000 on Upwork in 6 months, here&#x27;s what i learnt</span>
           <span class="film-channel">Ryan Ramshaw</span>
         </button>
-        <button class="film" type="button" data-cat="doc" data-play="BF3Ul-d1zTY" data-title="What Is Beyond the Edge of the Universe? Full Documentary" data-channel="Stellar">
+        <button class="film" type="button" data-ring data-cat="doc" data-play="BF3Ul-d1zTY" data-title="What Is Beyond the Edge of the Universe? Full Documentary" data-channel="Stellar">
           <span class="film-img"><img src="assets/thumbs/space.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">What Is Beyond the Edge of the Universe? Full Documentary</span>
           <span class="film-channel">Stellar</span>
+        </button>
+        <button class="film" type="button" data-cat="tech" data-play="eAPbWC3VY2I" data-title="Proton VPN Review 2027 | Is It Really Worth It?" data-channel="TechScout">
+          <span class="film-img"><img src="assets/thumbs/proton.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">Proton VPN Review 2027 | Is It Really Worth It?</span>
+          <span class="film-channel">TechScout</span>
+        </button>
+        <button class="film" type="button" data-cat="talk" data-play="glKXX5_iEm8" data-title="I Signed 100+ Clients on LinkedIn Without Posting" data-channel="Neil Mcmillan">
+          <span class="film-img"><img src="assets/thumbs/clientsigned.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">I Signed 100+ Clients on LinkedIn Without Posting</span>
+          <span class="film-channel">Neil Mcmillan</span>
+        </button>
+        <button class="film" type="button" data-cat="talk" data-play="OvBy5mK0PM8" data-title="Upwork&#x27;s MCP Changes EVERYTHING" data-channel="Ryan Ramshaw">
+          <span class="film-img"><img src="assets/thumbs/mcp.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">Upwork&#x27;s MCP Changes EVERYTHING</span>
+          <span class="film-channel">Ryan Ramshaw</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="talk" data-play="3aI42GNFo78" data-title="How I 4x Shopify Conversion Rates in 2024" data-channel="Oliver Kenyon, ConversionWise">
+          <span class="film-img"><img src="assets/thumbs/shopify.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">How I 4x Shopify Conversion Rates in 2024</span>
+          <span class="film-channel">Oliver Kenyon, ConversionWise</span>
+        </button>
+        <button class="film" type="button" data-ring data-cat="doc" data-play="jrioDNdXKEQ" data-title="When Magnus Carlsen Offers Handshake to a Ghost!" data-channel="Checkmate Chess">
+          <span class="film-img"><img src="assets/thumbs/handshake.webp" alt="" width="960" height="540" loading="lazy"></span>
+          <span class="film-title">When Magnus Carlsen Offers Handshake to a Ghost!</span>
+          <span class="film-channel">Checkmate Chess</span>
         </button>
         <button class="film" type="button" data-cat="talk" data-play="e2yZm56JFNo" data-title="7 Upwork Profile Secrets That Get You Hired (After Spending $40K+)" data-channel="Ryan Ramshaw">
           <span class="film-img"><img src="assets/thumbs/profilesecrets.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title">7 Upwork Profile Secrets That Get You Hired (After Spending $40K+)</span>
           <span class="film-channel">Ryan Ramshaw</span>
-        </button>
-        <button class="film" type="button" data-cat="talk" data-play="3aI42GNFo78" data-title="How I 4x Shopify Conversion Rates in 2024" data-channel="Oliver Kenyon, ConversionWise">
-          <span class="film-img"><img src="assets/thumbs/shopify.webp" alt="" width="960" height="540" loading="lazy"></span>
-          <span class="film-title">How I 4x Shopify Conversion Rates in 2024</span>
-          <span class="film-channel">Oliver Kenyon, ConversionWise</span>
-        </button>
-        <button class="film" type="button" data-cat="doc" data-play="jrioDNdXKEQ" data-title="When Magnus Carlsen Offers Handshake to a Ghost!" data-channel="Checkmate Chess">
-          <span class="film-img"><img src="assets/thumbs/handshake.webp" alt="" width="960" height="540" loading="lazy"></span>
-          <span class="film-title">When Magnus Carlsen Offers Handshake to a Ghost!</span>
-          <span class="film-channel">Checkmate Chess</span>
         </button>
         <button class="film" type="button" data-cat="talk" data-play="1kqboNEUJJo" data-title="From $0 to $3K/Month: 5 Freelancing Skills Anyone Can Learn in 2025" data-channel="Ryan Ramshaw">
           <span class="film-img"><img src="assets/thumbs/skills.webp" alt="" width="960" height="540" loading="lazy"></span>
@@ -153,7 +189,7 @@
           <span class="film-title">Is Upwork Saturated? I Made $15K/Month (Here&#x27;s The PROOF It&#x27;s Not)</span>
           <span class="film-channel">Ryan Ramshaw</span>
         </button>
-        <button class="film" type="button" data-cat="ar" data-play="kRD-J5rU5Jo" data-title="هو عرف ابو تريكة ازاااي" data-channel="Arabic football short">
+        <button class="film" type="button" data-ring data-cat="ar" data-play="kRD-J5rU5Jo" data-title="هو عرف ابو تريكة ازاااي" data-channel="Arabic football short">
           <span class="film-img"><img src="assets/thumbs/abutrika.webp" alt="" width="960" height="540" loading="lazy"></span>
           <span class="film-title" dir="rtl" lang="ar">هو عرف ابو تريكة ازاااي</span>
           <span class="film-channel">Arabic football short</span>
@@ -176,8 +212,10 @@
         <li><button type="button" class="client" data-play="Gpz3hKtxj0w" data-title="FIX The Gap In Your Chest With This Complete Workout" data-channel="Jonni Shreve" data-thumb="assets/thumbs/gap.webp"><span class="c-name">Jonni Shreve</span><span class="c-what">Fitness videos and thumbnails</span><span class="c-subs">622K subscribers</span><span class="c-go">Watch</span></button></li>
         <li><div class="client"><span class="c-name">MENTALITY</span><span class="c-what">Video editing</span><span class="c-subs">110K subscribers</span><span class="c-go"></span></div></li>
         <li><button type="button" class="client" data-play="ZVYmhn_3MNY" data-title="Get Your First Upwork Client In 7 Days (4 Easy Steps)" data-channel="Ryan Ramshaw" data-thumb="assets/thumbs/firstclient.webp"><span class="c-name">Ryan Ramshaw</span><span class="c-what">Long-form and motion graphics</span><span class="c-subs">17.1K subscribers</span><span class="c-go">Watch</span></button></li>
+        <li><button type="button" class="client" data-play="NbVm2XpxLmk" data-title="Honest NordVPN Review 2026 | What&#x27;s New &amp; Is It Still Worth It?" data-channel="TechScout" data-thumb="assets/thumbs/nord.webp"><span class="c-name">TechScout</span><span class="c-what">Tech reviews and motion graphics</span><span class="c-subs">16.7K subscribers</span><span class="c-go">Watch</span></button></li>
         <li><div class="client"><span class="c-name">xWeebMaster</span><span class="c-what">Editing, titles and thumbnails</span><span class="c-subs">16.1K subscribers</span><span class="c-go"></span></div></li>
         <li><button type="button" class="client" data-play="SDUIlAYpLrY" data-title="Trading a Penny to Super Bowl Tickets" data-channel="Victory Lap with Kavin" data-thumb="assets/thumbs/penny.webp"><span class="c-name">Kavin Wattanayuth</span><span class="c-what">Challenge videos and VFX</span><span class="c-subs">1.24K subscribers</span><span class="c-go">Watch</span></button></li>
+        <li><button type="button" class="client" data-play="mZdwYxg9efE" data-title="I fired my entire sales team" data-channel="Neil Mcmillan" data-thumb="assets/thumbs/salesteam.webp"><span class="c-name">Neil Mcmillan</span><span class="c-what">Business and sales videos</span><span class="c-subs"></span><span class="c-go">Watch</span></button></li>
         <li><button type="button" class="client" data-play="HKiI-iDtfcg" data-title="The HORRIFIC RISE &amp; FALL Of UPS Due To Two Teenagers!" data-channel="ByteNotes" data-thumb="assets/thumbs/ups.webp"><span class="c-name">ByteNotes</span><span class="c-what">Business documentaries</span><span class="c-subs"></span><span class="c-go">Watch</span></button></li>
         <li><button type="button" class="client" data-play="jrioDNdXKEQ" data-title="When Magnus Carlsen Offers Handshake to a Ghost!" data-channel="Checkmate Chess" data-thumb="assets/thumbs/handshake.webp"><span class="c-name">Checkmate Chess</span><span class="c-what">Chess stories</span><span class="c-subs"></span><span class="c-go">Watch</span></button></li>
         <li><button type="button" class="client" data-play="3aI42GNFo78" data-title="How I 4x Shopify Conversion Rates in 2024" data-channel="Oliver Kenyon, ConversionWise" data-thumb="assets/thumbs/shopify.webp"><span class="c-name">ConversionWise</span><span class="c-what">Talking-head, business</span><span class="c-subs"></span><span class="c-go">Watch</span></button></li>

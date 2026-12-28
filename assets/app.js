@@ -8,6 +8,7 @@ const WINNER = { id: "wdH-2O0QQV0", title: "Ben Azelart Editing Competition — 
 const films = $$(".film");
 const info = el => ({ id: el.dataset.play, title: el.dataset.title, channel: el.dataset.channel, thumb: $("img", el)?.getAttribute("src") });
 const list = [WINNER, ...films.map(info)];
+const ringList = [WINNER, ...films.filter(f => "ring" in f.dataset).map(info)]; // keep this near 15 clips
 const filters = $$(".filters button");
 function layout() {
   // Large pairs first, then rows of three, so the last row never leaves a hole.
@@ -23,8 +24,8 @@ filters.forEach(b => b.addEventListener("click", () => {
 }));
 layout();
 
-// The penny video previews real footage on hover.
-const previews = { "SDUIlAYpLrY": "assets/video/kavin-s.mp4" };
+// These preview real footage on hover.
+const previews = { "SDUIlAYpLrY": "assets/video/kavin-s.mp4", "NbVm2XpxLmk": "assets/video/techscout.mp4" };
 if (matchMedia("(hover:hover)").matches && !calm) films.forEach(f => {
   const src = previews[f.dataset.play]; if (!src) return;
   let v;
@@ -167,7 +168,7 @@ async function startScene() {
   const loader = new T.TextureLoader();
   const tex = src => loader.loadAsync(src).then(t => { t.colorSpace = T.NoColorSpace; t.anisotropy = 8; return t; });
 
-  const W = 1.95, H = W * 9 / 16, GAP = .13, STEP = W + GAP, N = list.length, L = STEP * N, R = L / (2 * Math.PI);
+  const W = 1.95, H = W * 9 / 16, GAP = .13, STEP = W + GAP, N = ringList.length, L = STEP * N, R = L / (2 * Math.PI);
   const pivot = new T.Group(), ring = new T.Group(); pivot.add(ring); scene.add(pivot);
   ring.position.z = R;
 
@@ -182,7 +183,7 @@ async function startScene() {
       vec3 c=texture2D(map,uv).rgb; float b=clamp(-vZ/depth,0.,1.)*fog;
       c=mix(c,vec3(.015,.10,.52),smoothstep(.1,1.,b)*.72); c*=lit; gl_FragColor=vec4(c,a); }`;
   const geo = new T.PlaneGeometry(W, H, 28, 1);
-  const cards = await Promise.all(list.map(async (f, i) => {
+  const cards = await Promise.all(ringList.map(async (f, i) => {
     const m = new T.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, side: T.DoubleSide, transparent: true, depthWrite: false,
       uniforms: { map: { value: await tex(f.thumb) }, k: { value: 1 / R }, s0: { value: 0 }, fog: { value: 1 }, depth: { value: 2 * R }, lit: { value: 1 } } });
     const mesh = new T.Mesh(geo, m); mesh.frustumCulled = false; ring.add(mesh);
@@ -223,7 +224,7 @@ async function startScene() {
 
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const now = { b: $("#now"), t: $(".now-title"), c: $(".now-channel"), i: -1 };
-  now.b.addEventListener("click", () => now.i >= 0 && openFilm(list[now.i].id));
+  now.b.addEventListener("click", () => now.i >= 0 && openFilm(ringList[now.i].id));
   let spin = 0, last = 0, born = 0, shown = 0;
 
   function frameLoop(t) {
@@ -260,7 +261,7 @@ async function startScene() {
       const g = (1 + u * .16 * clamp(1 - d / STEP)) * (0.6 + .4 * intro); c.mesh.scale.y = g;
     }
     face.renderOrder = 100;
-    if (bi !== now.i && stage.classList.contains("away")) { now.i = bi; now.t.textContent = list[bi].title; now.t.dir = "auto"; now.c.textContent = list[bi].channel; }
+    if (bi !== now.i && stage.classList.contains("away")) { now.i = bi; now.t.textContent = ringList[bi].title; now.t.dir = "auto"; now.c.textContent = ringList[bi].channel; }
     renderer.render(scene, cam);
     if (!document.documentElement.classList.contains("gl")) document.documentElement.classList.add("gl");
   }

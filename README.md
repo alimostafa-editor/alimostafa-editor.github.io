@@ -8,4 +8,4 @@ Plain HTML, CSS and JavaScript. There is no build step.
 - `assets/thumbs/`: 960x540 WebP thumbnails.
 - `assets/video/`: short silent clips.
 
-To add a video, copy one `<button class="film">` block in `index.html`. Change the YouTube id in `data-play`, the title, the channel and the image. The 3D ring picks it up by itself.
+To add a video, copy one `<button class="film">` block in `index.html`. Change the YouTube id in `data-play`, the title, the channel and the image. Add `data-ring` to the button if it should also appear in the 3D ring, and keep the ring at about 15 clips.
