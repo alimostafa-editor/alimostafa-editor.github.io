@@ -180,8 +180,9 @@ dt{font-weight:700}dd{color:var(--ice)}
 
 /* Book */
 .book{background:var(--blue);padding-block:var(--gap)}
-.book-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(28px,4vw,72px);align-items:start}
-.book h2{font-size:clamp(38px,4.6vw,74px);margin-bottom:26px}
+.book-in{display:grid;gap:18px}
+.book-text{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(28px,5vw,90px);align-items:end;margin-bottom:clamp(20px,2.6vw,38px)}
+.book h2{margin:0}
 .book-text .big+p{margin-top:16px}
 .mail{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:650;font-size:18px}
 .mail button{min-height:44px;padding:0 14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);border-radius:3px;font-size:15px}
@@ -192,8 +193,8 @@ dt{font-weight:700}dd{color:var(--ice)}
 .cal-wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:#101010}
 .cal .btn-light:hover{background:var(--action)}
 .cal.ok .cal-wait{display:none}
-.cal-alt{grid-column:2;font-size:15.5px}
-@media(max-width:1000px){.book-in{grid-template-columns:1fr}.cal-alt{grid-column:1}}
+.cal-alt{font-size:15.5px}
+@media(max-width:900px){.book-text{grid-template-columns:1fr}.book h2{margin-bottom:22px}}
 
 footer{padding:26px 0;font-size:15.5px}footer .wrap{display:flex;justify-content:space-between;gap:20px}
 .dock{display:none}

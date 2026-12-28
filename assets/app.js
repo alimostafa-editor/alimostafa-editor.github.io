@@ -193,14 +193,14 @@ async function startScene() {
     const m = new T.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, side: T.DoubleSide, transparent: true, depthWrite: false,
       uniforms: { map: { value: await tex(f.thumb) }, k: { value: 1 / R }, s0: { value: 0 }, fog: { value: 1 }, depth: { value: 2 * R }, lit: { value: 1 } } });
     const mesh = new T.Mesh(geo, m); mesh.frustumCulled = false; ring.add(mesh);
-    return { f, m, mesh, i, s: 0 };
+    return { f, m, mesh, i, s: 0, still: m.uniforms.map.value };
   }));
 
   // Two of the screens play real footage.
   const vids = [];
   if (!calm && !navigator.connection?.saveData) for (const [id, src] of [[WINNER.id, "ben"], ["SDUIlAYpLrY", "kavin"]]) {
     const v = Object.assign(document.createElement("video"), { src: `assets/video/${src}${small ? "-s" : ""}.mp4`, muted: true, loop: true, playsInline: true });
-    v.addEventListener("playing", () => { const t = new T.VideoTexture(v); t.colorSpace = T.NoColorSpace; cards.find(c => c.f.id === id).m.uniforms.map.value = t; }, { once: true });
+    v.addEventListener("playing", () => { if (!vids.includes(v)) return; const t = new T.VideoTexture(v); t.colorSpace = T.NoColorSpace; cards.find(c => c.f.id === id).m.uniforms.map.value = t; }, { once: true });
     v.play().catch(() => {}); vids.push(v);
   }
 
@@ -233,11 +233,25 @@ async function startScene() {
   now.b.addEventListener("click", () => now.i >= 0 && openFilm(ringList[now.i].id));
   let spin = 0, last = 0, born = 0, shown = 0;
 
+  // Slow computers: lower the sharpness step by step, then swap the moving clips for stills.
+  let slow = 0, checked = 0, ratio = renderer.getPixelRatio();
+  function keepSmooth(t, gap) {
+    if (gap > .5) return;
+    slow = slow ? slow * .9 + gap * .1 : gap;
+    if (t - born < 700 || t - checked < 700 || slow < 1 / 28) return;
+    checked = t;
+    if (ratio > .6) { ratio = Math.max(.6, ratio * .7); renderer.setPixelRatio(ratio); size(); slow = 0; }
+    else if (vids.length) {
+      vids.splice(0).forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); });
+      cards.forEach(c => { c.m.uniforms.map.value = c.still; }); slow = 0;
+    }
+  }
+
   function frameLoop(t) {
     requestAnimationFrame(frameLoop);
     if (scrollY > hero.offsetTop + hero.offsetHeight || document.hidden || player.open) { vids.forEach(v => v.pause()); last = t; return; }
     vids.forEach(v => { if (v.paused) v.play().catch(() => {}); });
-    born ||= t; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    born ||= t; const gap = last ? (t - last) / 1000 : 0, dt = Math.min(.05, gap); last = t; if (gap) keepSmooth(t, gap);
     shown += (p - shown) * (calm ? 1 : 1 - Math.exp(-dt * 11));
     mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
     const u = ease(clamp((shown - .04) / .42)), run = clamp((shown - .4) / .6);
