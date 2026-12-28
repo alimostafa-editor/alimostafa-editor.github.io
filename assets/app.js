@@ -9,19 +9,25 @@ const films = $$(".film");
 const info = el => ({ id: el.dataset.play, title: el.dataset.title, channel: el.dataset.channel, thumb: $("img", el)?.getAttribute("src") });
 const list = [WINNER, ...films.map(info)];
 const ringList = [WINNER, ...films.filter(f => "ring" in f.dataset).map(info)]; // keep this near 15 clips
-const filters = $$(".filters button");
+const filters = $$(".filters button"), more = $("#all");
+const FIRST = 12; // how many videos show before "Show all"
+let open = false;
 function layout() {
   // Large pairs first, then rows of three, so the last row never leaves a hole.
-  const on = films.filter(f => !f.hidden), n = on.length;
+  const f = $(".filters [aria-pressed=true]").dataset.f, match = films.filter(x => f === "all" || x.dataset.cat === f);
+  const cut = !open && match.length > FIRST;
+  films.forEach(x => x.hidden = !match.includes(x) || (cut && match.indexOf(x) >= FIRST));
+  more.hidden = !cut; more.textContent = `Show all ${match.length} videos`;
+  const on = films.filter(x => !x.hidden), n = on.length;
   let big = 2; while (big <= n && (n - big) % 3) big += 2;
   if (big > n) big = n % 3 ? n : 0;
   on.forEach((f, i) => f.classList.toggle("wide", i < big));
 }
 filters.forEach(b => b.addEventListener("click", () => {
   filters.forEach(x => x.setAttribute("aria-pressed", x === b));
-  films.forEach(f => f.hidden = !(b.dataset.f === "all" || f.dataset.cat === b.dataset.f));
-  layout();
+  open = false; layout();
 }));
+more.addEventListener("click", () => { open = true; layout(); films.filter(f => !f.hidden)[FIRST]?.focus({ preventScroll: true }); });
 layout();
 
 // These preview real footage on hover.
@@ -114,7 +120,7 @@ if (matchMedia("(hover:hover)").matches) {
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
     Cal("init", "edits", { origin: "https://app.cal.com" });
     Cal.ns.edits("inline", { elementOrSelector: "#cal-inline", config: { layout: "month_view", theme: "dark" }, calLink: "ali-mostafa/edits" });
-    Cal.ns.edits("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#0a3dff" } }, hideEventTypeDetails: false, layout: "month_view" });
+    Cal.ns.edits("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#1f48d1" } }, hideEventTypeDetails: false, layout: "month_view" });
     Cal.ns.edits("on", { action: "linkReady", callback: () => box.classList.add("ok") });
   };
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "900px" });
@@ -181,7 +187,7 @@ async function startScene() {
       vec2 d=abs(vUv-.5)*vec2(16.,9.)-vec2(8.,4.5)+.34; float e=length(max(d,0.))-.34; float a=1.-smoothstep(-fwidth(e),fwidth(e),e);
       if(a<.01) discard;
       vec3 c=texture2D(map,uv).rgb; float b=clamp(-vZ/depth,0.,1.)*fog;
-      c=mix(c,vec3(.015,.10,.52),smoothstep(.1,1.,b)*.72); c*=lit; gl_FragColor=vec4(c,a); }`;
+      c=mix(c,vec3(.012,.06,.27),smoothstep(.1,1.,b)*.72); c*=lit; gl_FragColor=vec4(c,a); }`;
   const geo = new T.PlaneGeometry(W, H, 28, 1);
   const cards = await Promise.all(ringList.map(async (f, i) => {
     const m = new T.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, side: T.DoubleSide, transparent: true, depthWrite: false,
@@ -204,10 +210,10 @@ async function startScene() {
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `uniform sampler2D map; uniform float o; varying vec2 vUv;
       void main(){ vec4 t=texture2D(map,vUv); float a=smoothstep(.62,1.,t.a); vec3 c=t.rgb;
-        c=mix(vec3(.0,.03,.16),vec3(1.04),smoothstep(.0,.92,c.r*1.12));           // blue-black shadows
+        c=mix(vec3(.005,.015,.07),vec3(1.04),smoothstep(.0,.92,c.r*1.12));           // blue-black shadows
         float rim=1.-smoothstep(.55,1.,min(texture2D(map,vUv+vec2(.012,.004)).a,texture2D(map,vUv+vec2(-.012,.004)).a));
-        c+=vec3(.10,.28,1.)*rim*.5*smoothstep(.25,.7,t.r);                        // light from the studio wall
-        c*=mix(vec3(.12,.18,.42),vec3(1.),smoothstep(-.04,.36,vUv.y));
+        c+=vec3(.10,.24,.75)*rim*.45*smoothstep(.25,.7,t.r);                        // light from the studio wall
+        c*=mix(vec3(.09,.12,.26),vec3(1.),smoothstep(-.04,.36,vUv.y));
         gl_FragColor=vec4(c,a*o); }` }));
   scene.add(face);
 
